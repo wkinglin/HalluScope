@@ -1,0 +1,27 @@
+# Core dependencies
+torch>=2.1.0
+transformers>=4.45.0
+accelerate>=0.34.0
+Pillow>=10.0.0
+pandas>=2.0.0
+pyarrow>=14.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+tqdm>=4.65.0
+qwen-vl-utils>=0.0.8
+
+# Evaluation
+vllm>=0.6.0
+openai>=1.0.0
+
+# SFT Training (requires LLaMA-Factory)
+# pip install llamafactory
+
+# RL Training (requires EasyR1/veRL)
+# pip install verl
+
+# Data generation pipeline
+# google-generativeai>=0.8.0
+
+# Experiment tracking
+# wandb>=0.16.0

@@ -1,0 +1,15 @@
+{
+  "train_size": 29747,
+  "bench_size": 733,
+  "train_missing_images": 0,
+  "bench_missing_images": 0,
+  "unique_train_images": 17656,
+  "unique_bench_images": 631,
+  "L1_image_md5_overlap": 0,
+  "L2_image_question_overlap": 0,
+  "L3_image_question_answer_overlap": 0,
+  "bench_with_shared_image_count": 0,
+  "bench_shared_image_per_source": {},
+  "near_duplicate_question_count_jaccard_0.8": 0,
+  "near_duplicate_examples": []
+}

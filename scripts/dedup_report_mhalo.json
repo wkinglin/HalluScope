@@ -1,0 +1,39 @@
+{
+  "train_size": 29747,
+  "mhalo_per_subset": {
+    "mhal": {
+      "size": 500,
+      "missing_images": 0,
+      "unique_images": 292,
+      "L1_image_overlap": 0,
+      "L2_image_question_overlap": 0
+    },
+    "geo_170k": {
+      "size": 500,
+      "missing_images": 0,
+      "unique_images": 56,
+      "L1_image_overlap": 0,
+      "L2_image_question_overlap": 0
+    },
+    "mathv_360k": {
+      "size": 500,
+      "missing_images": 0,
+      "unique_images": 497,
+      "L1_image_overlap": 0,
+      "L2_image_question_overlap": 0
+    },
+    "rlhfv": {
+      "size": 500,
+      "missing_images": 0,
+      "unique_images": 500,
+      "L1_image_overlap": 0,
+      "L2_image_question_overlap": 0
+    }
+  },
+  "mhalo_total": {
+    "size": 2000,
+    "missing_images": 0,
+    "L1_image_overlap": 0,
+    "L2_image_question_overlap": 0
+  }
+}
