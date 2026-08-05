@@ -2,6 +2,10 @@
 
 Fine-grained hallucination diagnosis for multimodal large language models — detection, classification, and explanation in one pass.
 
+**Resources:**
+- 🤗 Models: [HalluScope-8B](https://huggingface.co/wkinglin/HalluScope-8B) · [HalluScope-4B](https://huggingface.co/wkinglin/HalluScope-4B)
+- 🤗 Dataset: [HalluScope-30K](https://huggingface.co/datasets/wkinglin/HalluScope-30K)
+
 ## Overview
 
 HalluScope trains a lightweight diagnostic model that takes an image + model response and outputs span-level hallucination annotations with 12 fine-grained types:
@@ -45,8 +49,8 @@ Generate span-level hallucination annotations for source datasets using injectio
 ```bash
 # Run the full data generation pipeline
 python -m halluscope.data_generation.run_pipeline \
-    --input_dir data/source \
-    --output_dir data/pipeline_output
+    --input_dir <source_data_dir> \
+    --output_dir <output_dir>
 ```
 
 **Pipeline stages** (`halluscope/data_generation/`):
@@ -65,16 +69,16 @@ python -m halluscope.data_generation.run_pipeline \
 ```bash
 # Generate SFT data (Alpaca format)
 python -m halluscope.data_conversion.generate_sft_data \
-    --input data/pipeline_output \
-    --output data/train/sft
+    --input <output_dir> \
+    --output <sft_dir>
 
 # Generate RL data (Parquet format)
 python -m halluscope.data_conversion.generate_rl_data \
-    --input data/pipeline_output \
-    --output data/train/rl
+    --input <output_dir> \
+    --output <rl_dir>
 ```
 
-See [data/README.md](data/README.md) for data format documentation and statistics.
+The processed dataset is released on HuggingFace: [HalluScope-30K](https://huggingface.co/datasets/wkinglin/HalluScope-30K).
 
 ---
 
@@ -87,7 +91,7 @@ Two-stage training: SFT → RL (GRPO with multi-granularity reward).
 ```bash
 bash scripts/train_sft.sh \
     --name halluscope-8b \
-    --data data/train/sft
+    --data <sft_dir>
 ```
 
 #### RL (GRPO)
@@ -95,8 +99,8 @@ bash scripts/train_sft.sh \
 ```bash
 bash scripts/train_rl.sh \
     --name halluscope-8b-rl \
-    --data data/train/rl \
-    --model checkpoints/merged/halluscope-8b \
+    --data <rl_dir> \
+    --model <sft_checkpoint> \
     --reward cls \
     --lam 0.3
 ```
@@ -105,8 +109,8 @@ Or run both stages sequentially:
 
 ```bash
 bash scripts/train_sft_then_rl.sh \
-    --sft-data data/train/sft \
-    --rl-data data/train/rl
+    --sft-data <sft_dir> \
+    --rl-data <rl_dir>
 ```
 
 **RL Reward Function** (`halluscope/reward/`):
@@ -152,8 +156,11 @@ Metrics: F1_M (exact match), F1_IoU (IoU ≥ 0.5).
 from halluscope.eval.evaluate import HallucinationEvaluator
 
 evaluator = HallucinationEvaluator(model_path="/path/to/model")
-results = evaluator.evaluate(input_file="benchmark/classification/all_test_eval.json")
+results = evaluator.evaluate(input_file="<benchmark_test_file>")
 ```
+
+The classification benchmark is released on HuggingFace under the `benchmark`
+config of [HalluScope-30K](https://huggingface.co/datasets/wkinglin/HalluScope-30K).
 
 ---
 
@@ -196,28 +203,28 @@ HalluScope/
 │   ├── prompts/                   #   Prompt templates
 │   └── utils/                     #   Utilities
 ├── configs/                       # Training configs (GRPO YAML, chat template)
-├── scripts/                       # Shell scripts (train/eval/mitigation)
-├── data/                          # Training data (source → merge → train)
-├── benchmark/                     # Evaluation benchmarks
-├── models/                        # Model checkpoints
-└── results/                       # Experiment results
+└── scripts/                       # Shell scripts (train/eval/mitigation)
 ```
 
-## Models
+> Data, benchmarks, and model weights are **not** included in this repository.
+> Download them from HuggingFace (see [Models & Data](#models--data)).
 
-| Model | Base | Training | HuggingFace |
-|-------|------|----------|-------------|
-| HalluScope-8B | Qwen3-VL-8B-Instruct | SFT + GRPO (λ=0.3) | [Coming Soon]() |
-| HalluScope-4B | Qwen3-VL-4B-Instruct | SFT + GRPO (λ=0.3) | [Coming Soon]() |
+## Models & Data
+
+| Resource | Base / Size | HuggingFace |
+|----------|-------------|-------------|
+| HalluScope-8B | Qwen3-VL-8B-Instruct, SFT + GRPO (λ=0.3) | [wkinglin/HalluScope-8B](https://huggingface.co/wkinglin/HalluScope-8B) |
+| HalluScope-4B | Qwen3-VL-4B-Instruct, SFT + GRPO (λ=0.3) | [wkinglin/HalluScope-4B](https://huggingface.co/wkinglin/HalluScope-4B) |
+| HalluScope-30K | 27,666 train + 733 benchmark | [wkinglin/HalluScope-30K](https://huggingface.co/datasets/wkinglin/HalluScope-30K) |
 
 ## Citation
 
 ```bibtex
-@inproceedings{halluscope2025,
-  title={HalluScope: A Fine-Grained Benchmark and Multi-Dimensional Taxonomy for Multimodal Hallucination Detection},
-  author={},
-  booktitle={},
-  year={2025}
+@inproceedings{jin2026halluscope,
+  title     = {HalluScope: Fine-grained Hallucination Diagnosis for Multimodal Large Language Models},
+  author    = {Jin, Weilin and Wang, Mingyu and Li, Wenbo and Huang, Haoyang and Wu, Yifan and Li, Ying and Huang, Gang and Wu, Zhonghai},
+  booktitle = {Proceedings of the 34th ACM International Conference on Multimedia (MM '26)},
+  year      = {2026}
 }
 ```
 
